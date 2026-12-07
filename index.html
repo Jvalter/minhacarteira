@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Minha Carteira v7 - Corrigida</title>
+<title>Minha Carteira v7.1</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
 body{margin:0;background:#f2f4f7;padding:14px;padding-bottom:40px}
@@ -18,7 +18,7 @@ button{width:100%;padding:14px;border:0;border-radius:12px;background:#1a2a6c;co
 button.green{background:#0a8a4a}button.orange{background:#e67e22}button.gray{background:#5a6b7a}button.purple{background:#6c3fd4}button.red{background:#d32f2f}button.teal{background:#00838f}
 .pos{color:#0a8a4a}.neg{color:#d32f2f}
 .item{border-bottom:1px solid #eee;padding:10px 0;font-size:14px}.small{color:#777;font-size:12px}
-.tabs{display:flex;gap:8px;margin-top:18px;margin-bottom:4px;clear:both;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;margin-top:18px;margin-bottom:4px;flex-wrap:wrap}
 .tab{flex:1;padding:12px;text-align:center;background:#fff;border-radius:12px;font-weight:700;cursor:pointer;min-width:90px}
 .tab.on{background:#1a2a6c;color:#fff}
 .bar{height:14px;background:#eee;border-radius:20px;overflow:hidden;margin:8px 0}
@@ -33,17 +33,15 @@ canvas{width:100%;height:220px;background:#fafbff;border-radius:12px}
 .badge-pendente{background:#fff3cd;color:#856404}.badge-pago{background:#d4edda;color:#155724}.badge-atrasado{background:#f8d7da;color:#721c24}
 #telaLogin{position:fixed;inset:0;background:#1a2a6c;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
 .loginBox{background:#fff;width:100%;max-width:360px;border-radius:20px;padding:24px;text-align:center}
-.loginBox h2{margin:0 0 6px}.loginBox p{color:#666;font-size:14px}
-@media print{body{background:#fff;padding:0}.tabs,#aporte,#hist,.no-print,#telaLogin{display:none!important}#carteira{display:block!important}.card{box-shadow:none;border:1px solid #ddd;break-inside:avoid}}
 </style>
 </head>
 <body>
 <div id="telaLogin"><div class="loginBox"><div style="font-size:48px">🔐</div><h2 id="loginTitulo">Minha Carteira</h2><p id="loginTexto">Digite sua senha para entrar</p><input id="inputSenha" type="password" placeholder="Sua senha" style="text-align:center;font-size:20px;letter-spacing:3px"><button onclick="fazerLogin()">Entrar</button><div class="small" style="margin-top:10px">Na primeira vez, crie uma senha e memorize.</div><button class="gray" style="font-size:13px;padding:10px" onclick="esqueciSenha()">Esqueci a senha</button></div></div>
-<h1>💰 Minha Carteira v7</h1>
+<h1>💰 Minha Carteira v7.1</h1>
 <div class="sub">Ações • Caixinhas • Empréstimos • Meta • Backup • Login</div>
 <div class="topbtns no-print"><button class="purple" onclick="exportarPDF()">📄 PDF</button><button class="gray" onclick="baixarBackup()">💾 Backup</button><button class="red" onclick="sairApp()" style="flex:0.6">🔒 Sair</button></div>
 <div class="topbtns no-print"><button class="orange" onclick="document.getElementById('fileBackup').click()">📂 Restaurar Backup</button><input type="file" id="fileBackup" accept=".json" style="display:none" onchange="restaurarBackup(this)"></div>
-<div class="small no-print texto-backup">Backup salva tudo: ativos, caixinhas, empréstimos, aportes e dividendos</div>
+<div class="small no-print texto-backup">Backup salva tudo</div>
 <div class="tabs no-print">
 <div class="tab on" onclick="show('carteira',this)">Carteira</div>
 <div class="tab" onclick="show('aporte',this)">+ Aporte</div>
@@ -52,15 +50,14 @@ canvas{width:100%;height:220px;background:#fafbff;border-radius:12px}
 <div class="tab" onclick="show('hist',this)">Histórico</div>
 </div>
 <div id="carteira">
-<div class="card" style="background:#1a2a6c;color:#fff"><div style="font-size:14px;opacity:.9">💰 TOTAL GERAL - Tudo que você tem</div><div class="big" id="totalGeral" style="color:#fff">R$ 0,00</div><div style="font-size:13px;opacity:.9" id="resumoGeral"></div></div>
-<div class="card"><div>Meta do mês: <b id="metaLabel">R$ 300,00</b></div><div class="bar"><div class="fill" id="metaBar" style="width:0%"></div></div><div class="small" id="metaText">0% da meta</div><div style="margin-top:14px">Total investido em Ações/FIIs (aplicado)</div><div class="big" id="totalAplicado">R$ 0,00</div><div>Valor atual: <b id="totalAtual">R$ 0,00</b> • <span id="lucroTotal"></span></div><div class="grid" style="margin-top:12px"><div class="mini">Cotas<b id="totalCotas">0</b></div><div class="mini">Aportado<b id="totalAportes">R$ 0</b></div><div class="mini">Dividendos<b id="totalDiv">R$ 0</b></div></div><div class="grid" style="margin-top:10px"><div class="mini" style="background:#e0f7fa">🏦 Caixinhas<b id="totalCaixinhas">R$ 0</b></div><div class="mini" style="background:#fff3e0">🤝 A receber<b id="totalEmprestimos">R$ 0</b></div><div class="mini" style="background:#e8f5e9">📈 Rend. Caixinhas<b id="totalRendCaixinhas">R$ 0</b></div></div></div>
-<div class="card"><h3 style="margin:0">📈 Evolução do Patrimônio</h3><div class="legend"><span class="dot" style="background:#1a2a6c"></span> Barra = Aporte do mês &nbsp; <span class="dot" style="background:#0a8a4a"></span> Linha = Total acumulado</div><canvas id="grafico" width="700" height="220"></canvas><div id="graficoInfo" class="small" style="margin-top:8px"></div></div>
-<div class="card"><h3 style="margin:0">📊 Meus Ativos - Ações / FIIs</h3><button class="green no-print" onclick="atualizarCotacoes()">🔄 Atualizar Cotações (Google / B3)</button><div class="small" id="ultimaCotacao" style="margin-top:6px;text-align:center">Clique para buscar o preço de hoje</div><div id="listaAtivos"></div></div>
-<div class="card"><h3 style="margin:0">🏦 Minhas Caixinhas - Resumo</h3><div id="listaCaixinhasResumo"></div><button class="teal" onclick="show('caixinhas',document.querySelectorAll('.tab')[2])">Ver / Editar Caixinhas</button></div>
-<div class="card"><h3 style="margin:0">🤝 Empréstimos a Receber - Resumo</h3><div id="listaEmprestimosResumo"></div><button class="orange" onclick="show('emprestimos',document.querySelectorAll('.tab')[3])">Ver / Cadastrar Empréstimo</button></div>
-<div class="card"><h3 style="margin:0">Meta Mensal</h3><label>Qual sua meta de aporte por mês? (R$)</label><input id="metaInput" type="number" placeholder="Ex: 300"><button class="orange no-print" onclick="salvarMeta()">Salvar meta</button></div>
+<div class="card" style="background:#1a2a6c;color:#fff"><div style="font-size:14px;opacity:.9">💰 TOTAL GERAL</div><div class="big" id="totalGeral" style="color:#fff">R$ 0,00</div><div style="font-size:13px;opacity:.9" id="resumoGeral"></div></div>
+<div class="card"><div>Meta do mês: <b id="metaLabel">R$ 300,00</b></div><div class="bar"><div class="fill" id="metaBar" style="width:0%"></div></div><div class="small" id="metaText">0% da meta</div><div style="margin-top:14px">Total investido em Ações/FIIs</div><div class="big" id="totalAplicado">R$ 0,00</div><div>Valor atual: <b id="totalAtual">R$ 0,00</b> • <span id="lucroTotal"></span></div><div class="grid" style="margin-top:12px"><div class="mini">Cotas<b id="totalCotas">0</b></div><div class="mini">Aportado<b id="totalAportes">R$ 0</b></div><div class="mini">Dividendos<b id="totalDiv">R$ 0</b></div></div><div class="grid" style="margin-top:10px"><div class="mini" style="background:#e0f7fa">🏦 Caixinhas<b id="totalCaixinhas">R$ 0</b></div><div class="mini" style="background:#fff3e0">🤝 A receber<b id="totalEmprestimos">R$ 0</b></div><div class="mini" style="background:#e8f5e9">📈 Rend. Caixinhas<b id="totalRendCaixinhas">R$ 0</b></div></div></div>
+<div class="card"><h3 style="margin:0">📈 Evolução</h3><canvas id="grafico" width="700" height="220"></canvas><div id="graficoInfo" class="small" style="margin-top:8px"></div></div>
+<div class="card"><h3 style="margin:0">📊 Meus Ativos</h3><button class="green" onclick="atualizarCotacoes()">🔄 Atualizar Cotações (Google / B3)</button><div class="small" id="ultimaCotacao" style="margin-top:6px;text-align:center">Clique para buscar o preço de hoje</div><div id="listaAtivos"></div></div>
+<div class="card"><h3 style="margin:0">🏦 Caixinhas - Resumo</h3><div id="listaCaixinhasResumo"></div><button class="teal" onclick="show('caixinhas',document.querySelectorAll('.tab')[2])">Ver / Editar Caixinhas</button></div>
+<div class="card"><h3 style="margin:0">🤝 Empréstimos - Resumo</h3><div id="listaEmprestimosResumo"></div><button class="orange" onclick="show('emprestimos',document.querySelectorAll('.tab')[3])">Ver / Cadastrar Empréstimo</button></div>
+<div class="card"><h3 style="margin:0">Meta Mensal</h3><label>Meta de aporte por mês? (R$)</label><input id="metaInput" type="number" placeholder="Ex: 300"><button class="orange" onclick="salvarMeta()">Salvar meta</button></div>
 <div class="card"><h3 style="margin:0">Aportes por mês</h3><div id="listaMeses"></div></div>
-<div class="card"><h3 style="margin:0">Resumo para PDF</h3><div id="resumoPDF" class="small"></div></div>
 </div>
 <div id="aporte" style="display:none">
 <div class="card"><h3 style="margin:0">1. Registrar aporte</h3><label>Valor enviado pra corretora (R$)</label><input id="vAporte" type="number" step="0.01" placeholder="Ex: 300"><label>Mês</label><input id="mAporte" type="month"><button class="green" onclick="addAporte()">Salvar aporte</button></div>
@@ -69,13 +66,13 @@ canvas{width:100%;height:220px;background:#fafbff;border-radius:12px}
 <div class="card"><h3 style="margin:0">Novo ativo?</h3><label>Nome (Ex: PETR4)</label><input id="novoAtivo" placeholder="Ex: BBAS3"><button onclick="addAtivo()">Adicionar ativo</button></div>
 </div>
 <div id="caixinhas" style="display:none">
-<div class="card"><h3 style="margin:0">🏦 Cadastrar / Atualizar Caixinha</h3><label>Onde está? (Banco)</label><select id="bancoCaixinha"><option value="Nubank - Caixinha Turbo">Nubank - Caixinha Turbo</option><option value="C6 Bank - Caixinha">C6 Bank - Caixinha</option><option value="Outro">Outro banco / Outro lugar</option></select><label>Nome da caixinha (Ex: Reserva, Viagem)</label><input id="nomeCaixinha" placeholder="Ex: Reserva de emergência"><label>Quanto tem lá hoje? (R$)</label><input id="valorCaixinha" type="number" step="0.01" placeholder="Ex: 500"><label>Quanto rendeu até agora? (R$ - lucro)</label><input id="rendCaixinha" type="number" step="0.01" placeholder="Ex: 12,50"><button class="teal" onclick="addCaixinha()">Salvar Caixinha</button><div class="small" style="margin-top:8px">Dica: Se já existe uma caixinha com o mesmo nome, ela vai ser atualizada com o novo valor.</div></div>
+<div class="card"><h3 style="margin:0">🏦 Cadastrar Caixinha</h3><label>Onde está?</label><select id="bancoCaixinha"><option value="Nubank - Caixinha Turbo">Nubank - Caixinha Turbo</option><option value="C6 Bank - Caixinha">C6 Bank - Caixinha</option><option value="Outro">Outro banco</option></select><label>Nome da caixinha</label><input id="nomeCaixinha" placeholder="Ex: Reserva"><label>Quanto tem lá hoje? (R$)</label><input id="valorCaixinha" type="number" step="0.01" placeholder="Ex: 500"><label>Quanto rendeu até agora? (R$)</label><input id="rendCaixinha" type="number" step="0.01" placeholder="Ex: 12,50"><button class="teal" onclick="addCaixinha()">Salvar Caixinha</button></div>
 <div class="card"><h3 style="margin:0">Minhas Caixinhas</h3><div id="listaCaixinhas"></div></div>
 </div>
 <div id="emprestimos" style="display:none">
-<div class="card"><h3 style="margin:0">🤝 Cadastrar Empréstimo</h3><label>Para quem você emprestou? (Nome)</label><input id="nomeEmp" placeholder="Ex: João"><label>Valor emprestado (R$)</label><input id="valorEmp" type="number" step="0.01" placeholder="Ex: 200"><label>Data que a pessoa vai devolver</label><input id="dataEmp" type="date"><label>Vai cobrar juros?</label><select id="jurosEmp" onchange="document.getElementById('campoJuros').style.display=this.value==='sim'?'block':'none'"><option value="nao">Não - vai devolver o mesmo valor</option><option value="sim">Sim - com juros</option></select><div id="campoJuros" style="display:none"><label>Juros total (%)</label><input id="percJurosEmp" type="number" step="0.01" placeholder="Ex: 10"></div><button class="orange" onclick="addEmprestimo()">Salvar Empréstimo</button></div>
-<div class="card"><h3 style="margin:0">Empréstimos Pendentes - A receber</h3><div id="listaEmprestimosPendentes"></div></div>
-<div class="card"><h3 style="margin:0">Empréstimos Já Recebidos</h3><div id="listaEmprestimosPagos"></div></div>
+<div class="card"><h3 style="margin:0">🤝 Cadastrar Empréstimo</h3><label>Para quem você emprestou?</label><input id="nomeEmp" placeholder="Ex: João"><label>Valor emprestado (R$)</label><input id="valorEmp" type="number" step="0.01" placeholder="Ex: 200"><label>Data que vai devolver</label><input id="dataEmp" type="date"><label>Vai cobrar juros?</label><select id="jurosEmp" onchange="document.getElementById('campoJuros').style.display=this.value==='sim'?'block':'none'"><option value="nao">Não</option><option value="sim">Sim - com juros</option></select><div id="campoJuros" style="display:none"><label>Juros total (%)</label><input id="percJurosEmp" type="number" step="0.01" placeholder="Ex: 10"></div><button class="orange" onclick="addEmprestimo()">Salvar Empréstimo</button></div>
+<div class="card"><h3 style="margin:0">Pendentes - A receber</h3><div id="listaEmprestimosPendentes"></div></div>
+<div class="card"><h3 style="margin:0">Já Recebidos</h3><div id="listaEmprestimosPagos"></div></div>
 </div>
 <div id="hist" style="display:none">
 <div class="card"><h3 style="margin:0">Compras</h3><div id="histCompras"></div></div>
@@ -84,7 +81,6 @@ canvas{width:100%;height:220px;background:#fafbff;border-radius:12px}
 <button style="background:#d32f2f" onclick="limpar()">Apagar tudo</button>
 </div>
 <script>
-// 1. CARREGAR DADOS
 let dados = JSON.parse(localStorage.getItem('carteira_v7') || localStorage.getItem('carteira_v5') || 'null');
 if(!dados){
   let old = JSON.parse(localStorage.getItem('carteira_v4') || localStorage.getItem('carteira_v3') || localStorage.getItem('carteira_v2') || 'null');
@@ -99,9 +95,7 @@ salvarSemRender();
 function salvar(){ salvarSemRender(); render(); }
 function fmt(v){ return (v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
 function show(id,el){ ['carteira','aporte','caixinhas','emprestimos','hist'].forEach(x=>document.getElementById(x).style.display='none'); document.getElementById(id).style.display='block'; document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on')); if(el) el.classList.add('on'); window.scrollTo(0,0); }
-// 2. APORTE
 function addAporte(){ let v=parseFloat(document.getElementById('vAporte').value); let m=document.getElementById('mAporte').value; if(!v||!m) return alert('Preencha valor e mês'); dados.aportes.push({valor:v,mes:m}); salvar(); alert('Aporte salvo!'); document.getElementById('vAporte').value=''; }
-// 3. COMPRA - CORRIGIDA
 function addCompra(){
   let at = document.getElementById('ativoCompra').value;
   let q = parseInt(document.getElementById('qtd').value);
@@ -112,38 +106,28 @@ function addCompra(){
   let novoTotal = a.qtd * a.pm + q * p;
   a.qtd += q;
   a.pm = novoTotal / a.qtd;
-  let totalCompra = q * p;
-  dados.compras.unshift({ativo:at, qtd:q, preco:p, data:d, [STRIPPED]
+  dados.compras.unshift({ativo:at, qtd:q, preco:p, data:d});
   salvar();
   alert('Compra salva! Novo PM ' + at + ' = ' + fmt(a.pm));
 }
-// 4. DIVIDENDO
 function addDiv(){ let at=document.getElementById('ativoDiv').value; let v=parseFloat(document.getElementById('vDiv').value); let d=document.getElementById('dataDiv').value || new Date().toISOString().slice(0,10); if(!v) return alert('Preencha o valor'); dados.dividendos.unshift({ativo:at,valor:v,data:d}); salvar(); alert('Dividendo salvo!'); }
-// 5. META
 function salvarMeta(){ let v=parseFloat(document.getElementById('metaInput').value); if(!v) return alert('Digite sua meta'); dados.meta=v; salvar(); alert('Meta salva: '+fmt(v)); }
-// 6. NOVO ATIVO
 function addAtivo(){ let n=document.getElementById('novoAtivo').value.trim().toUpperCase(); if(!n) return alert('Digite o nome'); if(dados.ativos[n]) return alert('Já existe'); dados.ativos[n]={qtd:0,pm:0,atual:0}; salvar(); alert(n+' adicionado!'); }
-// 7. ATUALIZAR PRECO MANUAL
 function atualizarPreco(ativo,valor){ dados.ativos[ativo].atual = parseFloat(valor) || 0; salvar(); }
-// 8. LIMPAR
 function limpar(){ if(confirm('Apagar tudo?')){ localStorage.removeItem('carteira_v7'); localStorage.removeItem('carteira_v5'); location.reload(); } }
-// 9. PDF
 function exportarPDF(){ window.print(); }
-// 10. BACKUP
-function baixarBackup(){ let blob=new Blob([JSON.stringify(dados,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='backup-carteira-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); alert('Backup baixado! Guarde esse arquivo.'); }
-function restaurarBackup(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ try{ let obj=JSON.parse(e.target.result); if(!obj.ativos) throw new Error('arquivo invalido'); if(!confirm('Restaurar esse backup? Isso vai substituir os dados atuais.')) return; dados=obj; if(!dados.caixinhas) dados.caixinhas=[]; if(!dados.emprestimos) dados.emprestimos=[]; salvar(); alert('Backup restaurado com sucesso!'); }catch(err){ alert('Arquivo inválido. Selecione um backup gerado por esse app.'); } }; r.readAsText(f); input.value=''; }
-// 11. LOGIN
+function baixarBackup(){ let blob=new Blob([JSON.stringify(dados,null,2)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='backup-carteira-'+new Date().toISOString().slice(0,10)+'.json'; a.click(); alert('Backup baixado!'); }
+function restaurarBackup(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ try{ let obj=JSON.parse(e.target.result); if(!obj.ativos) throw new Error('invalido'); if(!confirm('Restaurar esse backup?')) return; dados=obj; if(!dados.caixinhas) dados.caixinhas=[]; if(!dados.emprestimos) dados.emprestimos=[]; salvar(); alert('Backup restaurado!'); }catch(err){ alert('Arquivo inválido.'); } }; r.readAsText(f); input.value=''; }
 function verificarLogin(){ let s=localStorage.getItem('carteira_senha'); if(!s){ document.getElementById('loginTitulo').innerText='Crie sua senha'; document.getElementById('loginTexto').innerText='Crie uma senha para proteger sua carteira'; } else { document.getElementById('loginTitulo').innerText='Minha Carteira'; document.getElementById('loginTexto').innerText='Digite sua senha para entrar'; } }
-function fazerLogin(){ let d=document.getElementById('inputSenha').value; if(!d) return alert('Digite sua senha'); let s=localStorage.getItem('carteira_senha'); if(!s){ localStorage.setItem('carteira_senha',d); alert('Senha criada! Não esqueça ela.'); document.getElementById('telaLogin').style.display='none'; } else if(d===s){ document.getElementById('telaLogin').style.display='none'; } else { alert('Senha errada! Tente de novo.'); } document.getElementById('inputSenha').value=''; }
+function fazerLogin(){ let d=document.getElementById('inputSenha').value; if(!d) return alert('Digite sua senha'); let s=localStorage.getItem('carteira_senha'); if(!s){ localStorage.setItem('carteira_senha',d); alert('Senha criada!'); document.getElementById('telaLogin').style.display='none'; } else if(d===s){ document.getElementById('telaLogin').style.display='none'; } else { alert('Senha errada! Tente de novo.'); } document.getElementById('inputSenha').value=''; }
 function sairApp(){ document.getElementById('telaLogin').style.display='flex'; verificarLogin(); }
-function esqueciSenha(){ if(confirm('Esqueceu a senha? Vou apagar a senha e os dados deste celular. Se você tem Backup salvo, dá pra restaurar depois. Continuar?')){ localStorage.removeItem('carteira_senha'); localStorage.removeItem('carteira_v7'); localStorage.removeItem('carteira_v5'); location.reload(); } }
+function esqueciSenha(){ if(confirm('Esqueceu a senha? Vou apagar a senha e os dados. Se tem Backup, dá pra restaurar depois. Continuar?')){ localStorage.removeItem('carteira_senha'); localStorage.removeItem('carteira_v7'); localStorage.removeItem('carteira_v5'); location.reload(); } }
 document.getElementById('inputSenha').addEventListener('keydown', function(e){ if(e.key==='Enter') fazerLogin(); });
 verificarLogin();
-// 12. COTACOES VIA BRAPI
 async function atualizarCotacoes(){
   let tickers = Object.keys(dados.ativos);
   if(!tickers.length) return alert('Nenhum ativo');
-  document.getElementById('ultimaCotacao').innerText = 'Buscando cotações... aguarde...';
+  document.getElementById('ultimaCotacao').innerText = 'Buscando cotações...';
   try{
     let url = 'https://brapi.dev/api/quote/' + tickers.join(',') + '?fundamental=false';
     let resp = await fetch(url);
@@ -152,14 +136,13 @@ async function atualizarCotacoes(){
     let atualizou = 0;
     json.results.forEach(r => { if(r.symbol && r.regularMarketPrice && dados.ativos[r.symbol]){ dados.ativos[r.symbol].atual = r.regularMarketPrice; atualizou++; } });
     salvar();
-    document.getElementById('ultimaCotacao').innerText = 'Atualizado em ' + new Date().toLocaleString('pt-BR') + ' - ' + atualizou + ' ativos (fonte: B3/Google)';
+    document.getElementById('ultimaCotacao').innerText = 'Atualizado em ' + new Date().toLocaleString('pt-BR') + ' - ' + atualizou + ' ativos';
     alert('Cotações atualizadas!');
   }catch(e){
-    document.getElementById('ultimaCotacao').innerText = 'Sem internet ou B3 fora do ar. Digite o preço manual abaixo.';
-    alert('Não consegui buscar agora. Verifique a internet ou digite o preço manual.');
+    document.getElementById('ultimaCotacao').innerText = 'Sem internet ou B3 fora do ar. Digite o preço manual.';
+    alert('Não consegui buscar agora.');
   }
 }
-// 13. CAIXINHAS
 function addCaixinha(){
   let banco = document.getElementById('bancoCaixinha').value;
   let nome = document.getElementById('nomeCaixinha').value.trim() || banco;
@@ -173,14 +156,13 @@ function addCaixinha(){
   salvar();
 }
 function excluirCaixinha(i){ if(confirm('Excluir essa caixinha?')){ dados.caixinhas.splice(i,1); salvar(); } }
-// 14. EMPRESTIMOS
 function addEmprestimo(){
   let nome = document.getElementById('nomeEmp').value.trim();
   let valor = parseFloat(document.getElementById('valorEmp').value);
   let data = document.getElementById('dataEmp').value;
   let temJuros = document.getElementById('jurosEmp').value==='sim';
   let perc = temJuros ? (parseFloat(document.getElementById('percJurosEmp').value) || 0) : 0;
-  if(!nome || !valor || !data) return alert('Preencha nome, valor e data de devolução');
+  if(!nome || !valor || !data) return alert('Preencha nome, valor e data');
   let valorDevolver = valor + (valor*perc/100);
   dados.emprestimos.unshift({nome,valor,valorDevolver,data,temJuros,perc,pago:false,dataPagamento:''});
   salvar(); alert('Empréstimo salvo! '+nome+' deve devolver '+fmt(valorDevolver)+' em '+data);
@@ -188,10 +170,10 @@ function addEmprestimo(){
 }
 function receberEmprestimo(i){
   let e = dados.emprestimos[i];
-  if(confirm(e.nome+' te pagou '+fmt(e.valorDevolver)+'? Confirmar recebimento?')){
+  if(confirm(e.nome+' te pagou '+fmt(e.valorDevolver)+'?')){
     e.pago=true; e.dataPagamento=new Date().toISOString().slice(0,10);
     dados.saldoRecebidoEmprestimos = (dados.saldoRecebidoEmprestimos||0) + e.valorDevolver;
-    salvar(); alert('Recebido! '+fmt(e.valorDevolver)+' voltou para o seu saldo. Lucro de juros: '+fmt(e.valorDevolver-e.valor));
+    salvar(); alert('Recebido! '+fmt(e.valorDevolver)+' voltou para o seu saldo.');
   }
 }
 function excluirEmprestimo(i){ if(confirm('Excluir esse empréstimo?')){ dados.emprestimos.splice(i,1); salvar(); } }
@@ -201,7 +183,6 @@ function statusEmprestimo(e){
   if(e.data < hoje) return '<span class="badge badge-atrasado">ATRASADO</span>';
   return '<span class="badge badge-pendente">PENDENTE</span>';
 }
-// 15. GRAFICO
 function desenharGrafico(){
   let canvas=document.getElementById('grafico'); if(!canvas) return;
   let ctx=canvas.getContext('2d'); ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -217,18 +198,17 @@ function desenharGrafico(){
   ctx.strokeStyle='#0a8a4a'; ctx.lineWidth=3; ctx.beginPath(); meses.forEach((m,i)=>{ let x=padL+i*bw+bw/2; let y=padT+chartH-(acumulados[i]/maxVal)*chartH; if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke();
   meses.forEach((m,i)=>{ let x=padL+i*bw+bw/2; let y=padT+chartH-(acumulados[i]/maxVal)*chartH; ctx.fillStyle='#0a8a4a'; ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(x,y,2,0,Math.PI*2); ctx.fill(); });
   ctx.fillStyle='#333'; ctx.font='12px Arial'; ctx.textAlign='center'; meses.forEach((m,i)=>{ ctx.fillText(m.slice(5)+'/'+m.slice(2,4), padL+i*bw+bw/2, H-8); });
-  info.innerHTML='Total aportado: <b>'+fmt(acc)+'</b> • Último mês: <b>'+meses[meses.length-1]+'</b> = '+fmt(valores[valores.length-1]);
+  info.innerHTML='Total aportado: <b>'+fmt(acc)+'</b>';
 }
-// 16. RENDER
 function render(){
   let totAp=0, totAtual=0, totCotas=0;
   let sel1=document.getElementById('ativoCompra'), sel2=document.getElementById('ativoDiv'); sel1.innerHTML=''; sel2.innerHTML=''; let html='';
   for(let k in dados.ativos){
-    let a=dados.ativos[k]; let total=a.qtd*a.pm; let atual=a.qtd*a.atual; let lucro=atual-total; let perc=total?lucro/total*100:0;
-    totAp+=total; totAtual+=atual; totCotas+=a.qtd;
+    let a=dados.ativos[k]; let tot=a.qtd*a.pm; let atual=a.qtd*a.atual; let lucro=atual-tot; let perc=tot?lucro/tot*100:0;
+    totAp+=tot; totAtual+=atual; totCotas+=a.qtd;
     let o1=document.createElement('option'); o1.text=k; sel1.add(o1);
     let o2=document.createElement('option'); o2.text=k; sel2.add(o2);
-    html += '<div class="atv"><b>'+k+'</b> — '+a.qtd+' cotas<br><span class="small">Preço médio '+fmt(a.pm)+' • Total aplicado '+fmt(total)+'</span><br><label>Preço atual (R$) - ou use Atualizar Cotações</label><input type="number" step="0.01" value="'+a.atual+'" onchange="atualizarPreco(\''+k+'\',this.value)"><br><span class="small">Valor atual '+fmt(atual)+' • <b class="'+(lucro>=0?'pos':'neg')+'">'+(lucro>=0?'+':'')+fmt(lucro)+' ('+perc.toFixed(2)+'%)</b></span></div>';
+    html += '<div class="atv"><b>'+k+'</b> — '+a.qtd+' cotas<br><span class="small">Preço médio '+fmt(a.pm)+' • Total aplicado '+fmt(tot)+'</span><br><label>Preço atual (R$)</label><input type="number" step="0.01" value="'+a.atual+'" onchange="atualizarPreco(\''+k+'\',this.value)"><br><span class="small">Valor atual '+fmt(atual)+' • <b class="'+(lucro>=0?'pos':'neg')+'">'+(lucro>=0?'+':'')+fmt(lucro)+' ('+perc.toFixed(2)+'%)</b></span></div>';
   }
   document.getElementById('listaAtivos').innerHTML = html || 'Nenhum ativo';
   document.getElementById('totalAplicado').innerText = fmt(totAp);
@@ -245,15 +225,14 @@ function render(){
   document.getElementById('totalEmprestimos').innerText = fmt(totEmpPend);
   document.getElementById('totalRendCaixinhas').innerText = fmt(totRendCaix);
   document.getElementById('totalGeral').innerText = fmt(totGeral);
-  document.getElementById('resumoGeral').innerText = 'Ações '+fmt(totAtual)+' + Caixinhas '+fmt(totCaix)+' + A receber '+fmt(totEmpPend)+' • Já recebeu de empréstimos: '+fmt(dados.saldoRecebidoEmprestimos||0);
+  document.getElementById('resumoGeral').innerText = 'Ações '+fmt(totAtual)+' + Caixinhas '+fmt(totCaix)+' + A receber '+fmt(totEmpPend);
   let mesAtual = new Date().toISOString().slice(0,7); let aporteMes = dados.aportes.filter(x=>x.mes===mesAtual).reduce((s,x)=>s+x.valor,0); let pct = dados.meta ? Math.min(100, aporteMes/dados.meta*100) : 0;
-  document.getElementById('metaLabel').innerText = fmt(dados.meta); document.getElementById('metaBar').style.width = pct+'%'; document.getElementById('metaText').innerText = fmt(aporteMes)+' de '+fmt(dados.meta)+' — '+pct.toFixed(0)+'% da meta ('+mesAtual+')'; document.getElementById('metaInput').value = dados.meta;
+  document.getElementById('metaLabel').innerText = fmt(dados.meta); document.getElementById('metaBar').style.width = pct+'%'; document.getElementById('metaText').innerText = fmt(aporteMes)+' de '+fmt(dados.meta)+' — '+pct.toFixed(0)+'% da meta'; document.getElementById('metaInput').value = dados.meta;
   let porMes={}; dados.aportes.forEach(x=>{ porMes[x.mes]=(porMes[x.mes]||0)+x.valor; }); let hm=''; for(let m in porMes){ hm += '<div class="item">'+m+' — <b>'+fmt(porMes[m])+'</b></div>'; } document.getElementById('listaMeses').innerHTML = hm || 'Nenhum aporte ainda';
-  document.getElementById('histCompras').innerHTML = dados.compras.map(c=>'<div class="item">'+c.data+' — <b>'+c.ativo+'</b> '+c.qtd+' x '+fmt(c.preco)+' = '+fmt(c.total)+'</div>').join('') || 'Nenhuma compra';
+  document.getElementById('histCompras').innerHTML = dados.compras.map(c=>'<div class="item">'+c.data+' — <b>'+c.ativo+'</b> '+c.qtd+' x '+fmt(c.preco)+' = '+fmt(c.qtd*c.preco)+'</div>').join('') || 'Nenhuma compra';
   document.getElementById('histAportes').innerHTML = dados.aportes.map(a=>'<div class="item">'+a.mes+' — <b>'+fmt(a.valor)+'</b></div>').join('') || 'Nenhum aporte';
   document.getElementById('histDiv').innerHTML = dados.dividendos.map(d=>'<div class="item">'+d.data+' — <b>'+d.ativo+'</b> + '+fmt(d.valor)+'</div>').join('') || 'Nenhum dividendo';
-  document.getElementById('resumoPDF').innerHTML = 'Gerado em '+new Date().toLocaleDateString('pt-BR')+' • Total Geral '+fmt(totGeral)+' • Ações '+fmt(totAtual)+' (Lucro '+fmt(lt)+') • Caixinhas '+fmt(totCaix)+' (Rendimento '+fmt(totRendCaix)+') • A receber '+fmt(totEmpPend)+' • Dividendos '+fmt(totDiv);
-  let cxHtml = dados.caixinhas.map((c,i)=>'<div class="atv"><b>'+c.banco+'</b> - '+c.nome+'<br><span>Saldo: <b>'+fmt(c.valor)+'</b> • Rendimento: <b class="pos">+'+fmt(c.rendimento)+'</b></span><br><button class="gray" style="padding:8px;font-size:13px" onclick="excluirCaixinha('+i+')">Excluir</button></div>').join('') || 'Nenhuma caixinha ainda. Cadastre sua Nubank Turbo e C6 acima.';
+  let cxHtml = dados.caixinhas.map((c,i)=>'<div class="atv"><b>'+c.banco+'</b> - '+c.nome+'<br><span>Saldo: <b>'+fmt(c.valor)+'</b> • Rendimento: <b class="pos">+'+fmt(c.rendimento)+'</b></span><br><button class="gray" style="padding:8px;font-size:13px" onclick="excluirCaixinha('+i+')">Excluir</button></div>').join('') || 'Nenhuma caixinha ainda.';
   document.getElementById('listaCaixinhas').innerHTML = cxHtml; document.getElementById('listaCaixinhasResumo').innerHTML = cxHtml;
   let empPendHtml = empPend.map(e=>{ let idx=dados.emprestimos.indexOf(e); return '<div class="atv"><b>'+e.nome+'</b> '+statusEmprestimo(e)+'<br><span class="small">Emprestou '+fmt(e.valor)+' • Vai devolver '+fmt(e.valorDevolver)+' '+(e.temJuros?'• Juros '+e.perc+'%':'(sem juros)')+' • Devolve em: <b>'+e.data+'</b></span><br><button class="green" onclick="receberEmprestimo('+idx+')">Recebi - Voltar pro saldo</button><button class="gray" style="padding:8px;font-size:13px" onclick="excluirEmprestimo('+idx+')">Excluir</button></div>'; }).join('') || 'Nenhum empréstimo pendente.';
   document.getElementById('listaEmprestimosPendentes').innerHTML = empPendHtml;
