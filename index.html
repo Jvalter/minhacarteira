@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha Carteira</title>
+
+<!-- ===== ÍCONE NOVO - É ISSO QUE TIRA O "W" FEIO ===== -->
+<!-- Ícone que aparece na aba do navegador -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a8a4a'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle'%3E💰%3C/text%3E%3C/svg%3E">
+<!-- Ícone que aparece quando você salva na tela inicial do celular (Android / iPhone) -->
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230a8a4a'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle'%3E💰%3C/text%3E%3C/svg%3E">
+<!-- Cor da barra de cima do celular -->
+<meta name="theme-color" content="#0a8a4a">
+<!-- Faz o celular entender que é um APP, não um site -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Minha Carteira">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Nome que aparece embaixo do ícone na tela inicial -->
+<link rel="manifest" href='data:application/manifest+json,{"name":"Minha Carteira","short_name":"Minha Carteira","display":"standalone","background_color":"%230a8a4a","theme_color":"%230a8a4a","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230a8a4a%27/%3E%3Ctext x=%2750%27 y=%2768%27 font-size=%2755%27 text-anchor=%27middle%27%3E💰%3C/text%3E%3C/svg%3E","sizes":"192x192","type":"image/svg+xml"}]}'>
+
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f4f7;padding:14px;padding-bottom:40px}
+h1{font-size:22px;margin:4px 0 2px}.sub{color:#666;font-size:13px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.big{font-size:32px;font-weight:900}
+.grid{display:flex;gap:10px}.mini{flex:1;background:#eef2ff;border-radius:12px;padding:10px;text-align:center}
+.mini b{display:block;font-size:18px}
+label{display:block;font-size:13px;margin:12px 0 4px;color:#333}
+input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:16px}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#1a2a6c;color:#fff;font-weight:800;font-size:16px;margin-top:14px;cursor:pointer}
+button.green{background:#0a8a4a}button.orange{background:#e67e22}button.gray{background:#5a6b7a}button.purple{background:#6c3fd4}button.red{background:#d32f2f}button.teal{background:#00838f}
+.pos{color:#0a8a4a}.neg{color:#d32f2f}
+.item{border-bottom:1px solid #eee;padding:10px 0;font-size:14px}.small{color:#777;font-size:12px}
+.tabs{display:flex;gap:8px}.tab{flex:1;padding:12px;text-align:center;background:#fff;border-radius:12px;font-weight:700;cursor:pointer}
+.tab.on{background:#1a2a6c;color:#fff}
+.bar{height:14px;background:#eee;border-radius:20px;overflow:hidden;margin:8px 0}
+.fill{height:100%;background:#0a8a4a}
+.atv{border:1px solid #eee;border-radius:12px;padding:12px;margin:10px 0}
+canvas{width:100%;height:220px;background:#fafbff;border-radius:12px}
+.legend{font-size:12px;color:#666;margin-top:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.topbtns{display:flex;gap:8px}.topbtns button{flex:1;font-size:14px;padding:12px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.quick button{flex:1;min-width:70px;padding:10px;font-size:13px;margin:0;background:#eef2ff;color:#1a2a6c}
+#telaLogin{position:fixed;inset:0;background:#1a2a6c;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.loginBox{background:#fff;width:100%;max-width:360px;border-radius:20px;padding:24px;text-align:center}
+@media print{body{background:#fff;padding:0}.tabs,#aporte,#hist,.no-print,#telaLogin{display:none!important}#carteira{display:block!important}.card{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+
+<div id="telaLogin">
+  <div class="loginBox">
+    <div style="font-size:48px">💰</div>
+    <h2 id="loginTitulo">Minha Carteira</h2>
+    <p id="loginTexto" style="color:#666;font-size:14px">Digite sua senha para entrar</p>
+    <input id="inputSenha" type="password" placeholder="Sua senha" style="text-align:center;font-size:20px">
+    <button type="button" onclick="fazerLogin()">Entrar</button>
+    <div class="small" style="margin-top:10px">Na primeira vez, crie uma senha e memorize.</div>
+    <button class="gray" type="button" style="font-size:13px;padding:10px" onclick="esqueciSenha()">Esqueci a senha / Destravar</button>
+    <div id="msgLogin" style="color:#d32f2f;margin-top:8px;font-size:14px"></div>
+  </div>
+</div>
+
+<h1>💰 Minha Carteira</h1>
+<div class="sub">Cotação automática B3 • Aportes • Lucro • Meta • Dividendos</div>
+
+<div class="card no-print" style="background:#e0f7fa">
+<b>📈 Cotação B3</b>
+<div class="small" id="statusCotacao">Aguardando atualização...</div>
+<button class="teal" onclick="atualizarCotacoes()">🔄 Atualizar cotações agora</button>
+<div class="small" style="margin-top:6px">Ao abrir o app ele já tenta atualizar sozinho.</div>
+</div>
+
+<div class="topbtns no-print">
+<button class="purple" onclick="exportarPDF()">📄 PDF</button>
+<button class="gray" onclick="baixarBackup()">💾 Backup</button>
+<button class="red" onclick="sairApp()" style="flex:0.6">🔒 Sair</button>
+</div>
+<div class="topbtns no-print">
+<button class="orange" onclick="document.getElementById('fileBackup').click()">📂 Restaurar Backup</button>
+<input type="file" id="fileBackup" accept=".json" style="display:none" onchange="restaurarBackup(this)">
+</div>
+
+<div class="tabs no-print">
+<div class="tab on" onclick="show('carteira',this)">Carteira</div>
+<div class="tab" onclick="show('aporte',this)">+ Aporte</div>
+<div class="tab" onclick="show('hist',this)">Histórico</div>
+</div>
+
+<div id="carteira">
+<div class="card">
+<div>Meta do mês: <b id="metaLabel">R$ 300,00</b></div>
+<div class="bar"><div class="fill" id="metaBar" style="width:0%"></div></div>
+<div class="small" id="metaText">0% da meta</div>
+<div style="margin-top:14px">Total investido (aplicado)</div>
+<div class="big" id="totalAplicado">R$ 0,00</div>
+<div>Valor atual: <b id="totalAtual">R$ 0,00</b> • <span id="lucroTotal"></span></div>
+<div class="grid" style="margin-top:12px">
+<div class="mini">Cotas<b id="totalCotas">0</b></div>
+<div class="mini">Aportado<b id="totalAportes">R$ 0</b></div>
+<div class="mini">Dividendos<b id="totalDiv">R$ 0</b></div>
+</div>
+</div>
+<div class="card">
+<h3 style="margin:0">📈 Evolução do Patrimônio</h3>
+<div class="legend"><span class="dot" style="background:#1a2a6c"></span> Barra = Aporte do mês &nbsp; <span class="dot" style="background:#0a8a4a"></span> Linha = Total acumulado</div>
+<canvas id="grafico" width="700" height="220"></canvas>
+<div id="graficoInfo" class="small" style="margin-top:8px"></div>
+</div>
+<div class="card"><h3 style="margin:0">Meus Ativos - preço atual da B3</h3><div id="listaAtivos"></div></div>
+<div class="card"><h3 style="margin:0">Meta Mensal</h3>
+<label>Qual sua meta de aporte por mês? (R$)</label>
+<input id="metaInput" type="number" placeholder="Ex: 300">
+<button class="orange no-print" onclick="salvarMeta()">Salvar meta</button></div>
+<div class="card"><h3 style="margin:0">Aportes por mês</h3><div id="listaMeses"></div></div>
+<div class="card"><h3 style="margin:0">Resumo para PDF</h3><div id="resumoPDF" class="small"></div></div>
+</div>
+
+<div id="aporte" style="display:none">
+<div class="card"><h3 style="margin:0">1. Registrar aporte</h3>
+<label>Valor enviado pra corretora (R$)</label><input id="vAporte" type="number" step="0.01" placeholder="Ex: 300">
+<label>Mês</label><input id="mAporte" type="month">
+<button class="green" onclick="addAporte()">Salvar aporte</button></div>
+<div class="card"><h3 style="margin:0">2. Registrar compra</h3>
+<label>Ativo</label><select id="ativoCompra"></select>
+<label>Quantidade</label><input id="qtd" type="number" placeholder="Ex: 10">
+<label>Preço pago por cota (R$)</label><input id="preco" type="number" step="0.01" placeholder="Ex: 12,50">
+<label>Data</label><input id="dataCompra" type="date">
+<button onclick="addCompra()">Salvar compra</button></div>
+<div class="card"><h3 style="margin:0">3. Registrar dividendo</h3>
+<label>Ativo</label><select id="ativoDiv"></select>
+<label>Valor recebido (R$)</label><input id="vDiv" type="number" step="0.01" placeholder="Ex: 15,20">
+<label>Data</label><input id="dataDiv" type="date">
+<button class="orange" onclick="addDiv()">Salvar dividendo</button></div>
+<div class="card"><h3 style="margin:0">➕ Adicionar nova ação / FII</h3>
+<div class="small">Ex: comprou Vale, Banco do Brasil...</div>
+<div class="quick">
+<button type="button" onclick="addAtivoRapido('VALE3')">VALE3<br><span class="small">Vale</span></button>
+<button type="button" onclick="addAtivoRapido('BBAS3')">BBAS3<br><span class="small">Banco Brasil</span></button>
+<button type="button" onclick="addAtivoRapido('PETR4')">PETR4<br><span class="small">Petrobras</span></button>
+<button type="button" onclick="addAtivoRapido('HGLG11')">HGLG11<br><span class="small">HGLG</span></button>
+<button type="button" onclick="addAtivoRapido('MXRF11')">MXRF11<br><span class="small">MXRF</span></button>
+<button type="button" onclick="addAtivoRapido('KNRI11')">KNRI11<br><span class="small">KNRI</span></button>
+</div>
+<label>Ou digite outro código</label>
+<input id="novoAtivo" placeholder="Ex: WEGE3">
+<button onclick="addAtivo()">Adicionar ativo digitado</button>
+</div>
+</div>
+
+<div id="hist" style="display:none">
+<div class="card"><h3 style="margin:0">Compras</h3><div id="histCompras"></div></div>
+<div class="card"><h3 style="margin:0">Aportes</h3><div id="histAportes"></div></div>
+<div class="card"><h3 style="margin:0">Dividendos</h3><div id="histDiv"></div></div>
+<button style="background:#d32f2f" onclick="limpar()">Apagar tudo</button>
+</div>
+
+<script>
+let memoria = {};
+function lerSeguro(chave){ try{ let v = localStorage.getItem(chave); if(v!==null) return v; }catch(e){} return memoria[chave] || null; }
+function salvarSeguro(chave, valor){ try{ localStorage.setItem(chave, valor); }catch(e){} memoria[chave] = valor; }
+function removerSeguro(chave){ try{ localStorage.removeItem(chave); }catch(e){} delete memoria[chave]; }
+let dados = null;
+try{ dados = JSON.parse(lerSeguro('carteira_v6')||lerSeguro('carteira_v5')||'null'); }catch(e){ dados=null; }
+if(!dados){ dados = { ativos: { ITSA4: {qtd:29, pm:12.81, atual:13.39}, MXRF11: {qtd:23, pm:9.36, atual:8.76}, GARE11: {qtd:25, pm:8.67, atual:8.00} }, aportes: [{valor:803.51, mes:'2026-11'}], compras: [], dividendos: [], meta: 300 }; }
+function salvar(){ salvarSeguro('carteira_v6', JSON.stringify(dados)); render(); }
+function fmt(v){ return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+function show(id, el){ ['carteira','aporte','hist'].forEach(function(x){ document.getElementById(x).style.display='none'; }); document.getElementById(id).style.display='block'; document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('on'); }); el.classList.add('on'); }
+function addAporte(){ let v = parseFloat(document.getElementById('vAporte').value); let m = document.getElementById('mAporte').value; if(!v || !m){ alert('Preencha valor e mes'); return; } dados.aportes.push({valor:v, mes:m}); salvar(); alert('Aporte salvo!'); document.getElementById('vAporte').value=''; }
+function addCompra(){ let at = document.getElementById('ativoCompra').value; let q = parseInt(document.getElementById('qtd').value); let p = parseFloat(document.getElementById('preco').value); let d = document.getElementById('dataCompra').value || new Date().toISOString().slice(0,10); if(!q || !p){ alert('Preencha quantidade e preco'); return; } let a = dados.ativos[at]; let novoTotal = a.qtd * a.pm + q * p; a.qtd = a.qtd + q; a.pm = novoTotal / a.qtd; let compra = {}; compra.ativo = at; compra.qtd = q; compra.preco = p; compra.data = d; compra.total = q * p; dados.compras.unshift(compra); salvar(); alert('Compra salva! Novo PM ' + at + ' = ' + fmt(a.pm)); }
+function addDiv(){ let at = document.getElementById('ativoDiv').value; let v = parseFloat(document.getElementById('vDiv').value); let d = document.getElementById('dataDiv').value || new Date().toISOString().slice(0,10); if(!v){ alert('Preencha o valor'); return; } dados.dividendos.unshift({ativo:at, valor:v, data:d}); salvar(); alert('Dividendo salvo!'); }
+function salvarMeta(){ let v = parseFloat(document.getElementById('metaInput').value); if(!v){ alert('Digite sua meta'); return; } dados.meta = v; salvar(); alert('Meta salva: ' + fmt(v)); }
+function addAtivo(){ let n = document.getElementById('novoAtivo').value.trim().toUpperCase(); if(!n){ alert('Digite o nome'); return; } addAtivoRapido(n); document.getElementById('novoAtivo').value = ''; }
+function addAtivoRapido(codigo){ codigo = codigo.trim().toUpperCase(); if(dados.ativos[codigo]){ alert(codigo + ' ja esta na sua carteira!'); return; } dados.ativos[codigo] = {qtd:0, pm:0, atual:0}; salvar(); alert(codigo + ' adicionado! Agora registre sua compra dele.'); atualizarCotacoes(); }
+function atualizarPreco(ativo, valor){ dados.ativos[ativo].atual = parseFloat(valor) || 0; salvar(); }
+function limpar(){ if(confirm('Apagar tudo?')){ removerSeguro('carteira_v6'); location.reload(); } }
+function exportarPDF(){ window.print(); }
+function baixarBackup(){ let blob = new Blob([JSON.stringify(dados,null,2)], {type:'application/json'}); let a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'backup-carteira-' + new Date().toISOString().slice(0,10) + '.json'; a.click(); alert('Backup baixado!'); }
+function restaurarBackup(input){ let f = input.files[0]; if(!f) return; let r = new FileReader(); r.onload = function(e){ try{ let obj = JSON.parse(e.target.result); if(!obj.ativos) throw new Error('invalido'); if(!confirm('Restaurar esse backup? Vai substituir os dados atuais.')) return; dados = obj; salvar(); alert('Backup restaurado!'); atualizarCotacoes(); }catch(err){ alert('Arquivo invalido.'); } }; r.readAsText(f); input.value=''; }
+function verificarLogin(){ let senhaSalva = lerSeguro('carteira_senha'); if(!senhaSalva){ document.getElementById('loginTitulo').innerText = 'Crie sua senha'; document.getElementById('loginTexto').innerText = 'Primeira vez! Crie uma senha para proteger sua carteira'; } else { document.getElementById('loginTitulo').innerText = 'Minha Carteira'; document.getElementById('loginTexto').innerText = 'Digite sua senha para entrar'; } }
+function fazerLogin(){ let campo = document.getElementById('inputSenha'); let digitada = (campo.value || '').trim(); let msg = document.getElementById('msgLogin'); if(!digitada){ msg.innerText = 'Digite uma senha primeiro!'; return; } let senhaSalva = lerSeguro('carteira_senha'); if(!senhaSalva){ salvarSeguro('carteira_senha', digitada); document.getElementById('telaLogin').style.display = 'none'; msg.innerText = ''; atualizarCotacoes(); } else if(digitada === senhaSalva){ document.getElementById('telaLogin').style.display = 'none'; msg.innerText = ''; atualizarCotacoes(); } else { msg.innerText = 'Senha errada! Tente de novo.'; campo.value = ''; campo.focus(); } campo.value = ''; }
+function sairApp(){ document.getElementById('telaLogin').style.display = 'flex'; verificarLogin(); }
+function esqueciSenha(){ if(confirm('Destravar? Vou apagar a senha atual. Seus dados ficam salvos, voce cria uma senha nova. Continuar?')){ removerSeguro('carteira_senha'); verificarLogin(); document.getElementById('msgLogin').innerText = 'Senha apagada! Crie uma senha nova agora.'; document.getElementById('inputSenha').focus(); } }
+document.getElementById('inputSenha').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ fazerLogin(); } });
+verificarLogin();
+async function atualizarCotacoes(){ let el = document.getElementById('statusCotacao'); let codigos = Object.keys(dados.ativos); if(codigos.length === 0) return; if(el) el.innerText = 'Buscando cotação da B3... ⏳'; try{ let url = 'https://brapi.dev/api/quote/' + codigos.join(','); let resp = await fetch(url); let json = await resp.json(); let lista = json.results || []; let atualizados = 0; lista.forEach(function(item){ let codigo = item.symbol; let preco = item.regularMarketPrice; if(dados.ativos[codigo] && preco){ dados.ativos[codigo].atual = preco; atualizados++; } }); if(atualizados > 0){ salvar(); if(el) el.innerText = '✅ Atualizado agora - ' + new Date().toLocaleTimeString('pt-BR') + ' - ' + atualizados + ' ativos atualizados da B3'; } else { if(el) el.innerText = '⚠️ Não consegui buscar agora. Mantive o último preço.'; } }catch(e){ if(el) el.innerText = '⚠️ Sem internet ou B3 fora do ar. Mantive o último preço.'; } }
+function desenharGrafico(){ let canvas = document.getElementById('grafico'); if(!canvas) return; let ctx = canvas.getContext('2d'); ctx.clearRect(0,0,canvas.width,canvas.height); let porMes = {}; dados.aportes.forEach(function(x){ porMes[x.mes] = (porMes[x.mes] || 0) + x.valor; }); let meses = Object.keys(porMes).sort(); let info = document.getElementById('graficoInfo'); if(meses.length === 0){ ctx.fillStyle = '#999'; ctx.font = '16px Arial'; ctx.fillText('Nenhum aporte ainda.', 20, 110); info.innerText = ''; return; } let valores = meses.map(function(m){ return porMes[m]; }); let acumulados = []; let acc = 0; valores.forEach(function(v){ acc = acc + v; acumulados.push(acc); }); let maxVal = Math.max.apply(null, acumulados.concat(valores)) * 1.15; let W = canvas.width, H = canvas.height, padL = 55, padB = 30, padT = 15; let chartW = W - padL - 20, chartH = H - padT - padB; ctx.strokeStyle = '#e5e8f0'; ctx.fillStyle = '#888'; ctx.font = '12px Arial'; ctx.textAlign = 'right'; for(let i=0;i<=4;i++){ let y = padT + chartH - (chartH * i / 4); ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(W-20,y); ctx.stroke(); ctx.fillText(fmt(maxVal * i / 4), padL-8, y+4); } let bw = chartW / meses.length; meses.forEach(function(m,i){ let x = padL + i * bw; let hBar = (valores[i] / maxVal) * chartH; ctx.fillStyle = '#1a2a6c'; ctx.fillRect(x + bw*0.18, padT + chartH - hBar, bw*0.38, hBar); ctx.fillStyle = '#1a2a6c'; ctx.textAlign = 'center'; ctx.font = 'bold 11px Arial'; ctx.fillText(fmt(valores[i]), x + bw*0.37, padT + chartH - hBar - 5); }); ctx.strokeStyle = '#0a8a4a'; ctx.lineWidth = 3; ctx.beginPath(); meses.forEach(function(m,i){ let x = padL + i*bw + bw/2; let y = padT + chartH - (acumulados[i]/maxVal)*chartH; if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }); ctx.stroke(); meses.forEach(function(m,i){ let x = padL + i*bw + bw/2; let y = padT + chartH - (acumulados[i]/maxVal)*chartH; ctx.fillStyle = '#0a8a4a'; ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x,y,2,0,Math.PI*2); ctx.fill(); }); ctx.fillStyle = '#333'; ctx.font = '12px Arial'; ctx.textAlign = 'center'; meses.forEach(function(m,i){ ctx.fillText(m.slice(5)+'/'+m.slice(2,4), padL+i*bw+bw/2, H-8); }); info.innerHTML = 'Total aportado: <b>' + fmt(acc) + '</b>'; }
+function render(){ let totAp = 0, totAtual = 0, totCotas = 0; let sel1 = document.getElementById('ativoCompra'); let sel2 = document.getElementById('ativoDiv'); sel1.innerHTML = ''; sel2.innerHTML = ''; let html = ''; for(let k in dados.ativos){ let a = dados.ativos[k]; let total = a.qtd * a.pm; let atual = a.qtd * a.atual; let lucro = atual - total; let perc = total ? lucro/total*100 : 0; totAp += total; totAtual += atual; totCotas += a.qtd; let o1 = document.createElement('option'); o1.text = k; sel1.add(o1); let o2 = document.createElement('option'); o2.text = k; sel2.add(o2); html += '<div class="atv"><b>' + k + '</b> - ' + a.qtd + ' cotas<br><span class="small">Preco medio ' + fmt(a.pm) + ' - Total ' + fmt(total) + '</span><br><label>Preco atual B3 (R$)</label><input type="number" step="0.01" value="' + a.atual + '" onchange="atualizarPreco(\'' + k + '\',this.value)"><br><span class="small">Valor atual ' + fmt(atual) + ' - <b class="' + (lucro>=0?'pos':'neg') + '">' + (lucro>=0?'+':'') + fmt(lucro) + ' (' + perc.toFixed(2) + '%)</b></span></div>'; } document.getElementById('listaAtivos').innerHTML = html || 'Nenhum ativo'; document.getElementById('totalAplicado').innerText = fmt(totAp); document.getElementById('totalAtual').innerText = fmt(totAtual); let lt = totAtual - totAp; let ltp = totAp ? lt/totAp*100 : 0; document.getElementById('lucroTotal').innerHTML = '<span class="' + (lt>=0?'pos':'neg') + '">' + (lt>=0?'+':'') + fmt(lt) + ' (' + ltp.toFixed(2) + '%)</span>'; document.getElementById('totalCotas').innerText = totCotas; let totAportes = dados.aportes.reduce(function(s,x){ return s+x.valor; },0); document.getElementById('totalAportes').innerText = fmt(totAportes); let totDiv = dados.dividendos.reduce(function(s,x){ return s+x.valor; },0); document.getElementById('totalDiv').innerText = fmt(totDiv); let mesAtual = new Date().toISOString().slice(0,7); let aporteMes = dados.aportes.filter(function(x){ return x.mes===mesAtual; }).reduce(function(s,x){ return s+x.valor; },0); let pct = dados.meta ? Math.min(100, aporteMes/dados.meta*100) : 0; document.getElementById('metaLabel').innerText = fmt(dados.meta); document.getElementById('metaBar').style.width = pct + '%'; document.getElementById('metaText').innerText = fmt(aporteMes) + ' de ' + fmt(dados.meta) + ' - ' + pct.toFixed(0) + '% da meta (' + mesAtual + ')'; document.getElementById('metaInput').value = dados.meta; let porMes = {}; dados.aportes.forEach(function(x){ porMes[x.mes] = (porMes[x.mes] || 0) + x.valor; }); let hm = ''; for(let m in porMes){ hm += '<div class="item">' + m + ' - <b>' + fmt(porMes[m]) + '</b></div>'; } document.getElementById('listaMeses').innerHTML = hm || 'Nenhum aporte ainda'; document.getElementById('histCompras').innerHTML = dados.compras.map(function(c){ return '<div class="item">' + c.data + ' - <b>' + c.ativo + '</b> ' + c.qtd + ' x ' + fmt(c.preco) + ' = ' + fmt(c.total) + '</div>'; }).join('') || 'Nenhuma compra'; document.getElementById('histAportes').innerHTML = dados.aportes.map(function(a){ return '<div class="item">' + a.mes + ' - <b>' + fmt(a.valor) + '</b></div>'; }).join('') || 'Nenhum aporte'; document.getElementById('histDiv').innerHTML = dados.dividendos.map(function(d){ return '<div class="item">' + d.data + ' - <b>' + d.ativo + '</b> + ' + fmt(d.valor) + '</div>'; }).join('') || 'Nenhum dividendo'; document.getElementById('resumoPDF').innerHTML = 'Gerado em ' + new Date().toLocaleDateString('pt-BR') + ' - Total ' + fmt(totAp) + ' - Atual ' + fmt(totAtual) + ' - Lucro ' + fmt(lt) + ' (' + ltp.toFixed(2) + '%) - Dividendos ' + fmt(totDiv); desenharGrafico(); }
+render();
+document.getElementById('mAporte').value = new Date().toISOString().slice(0,7);
+document.getElementById('dataCompra').value = new Date().toISOString().slice(0,10);
+document.getElementById('dataDiv').value = new Date().toISOString().slice(0,10);
+</script>
+</body>
+</html>
